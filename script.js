@@ -101,3 +101,43 @@ $('share').onclick=async()=>{
 };
 dessine();fete();
 document.fonts&&Promise.all(['110px "Great Vibes"','700 46px "Playfair Display"','italic 500 34px "Playfair Display"'].map(f=>document.fonts.load(f))).then(dessine,dessine);
+$('share').onclick = async () => {
+  const image = await blob();
+
+  if (!image) {
+    $('msg').textContent = 'Impossible de préparer l’affiche.';
+    return;
+  }
+
+  const fichier = new File(
+    [image],
+    'joyeux-noel-alliance-de-vie.png',
+    { type: 'image/png' }
+  );
+
+  try {
+    if (navigator.share && navigator.canShare({ files: [fichier] })) {
+      await navigator.share({
+        files: [fichier],
+        title: 'Joyeux Noël',
+        text: 'Joyeux Noël de la chorale Alliance de Vie !'
+      });
+    } else {
+      const lien = URL.createObjectURL(image);
+      const telechargement = document.createElement('a');
+
+      telechargement.href = lien;
+      telechargement.download = fichier.name;
+      telechargement.click();
+
+      URL.revokeObjectURL(lien);
+      $('msg').textContent =
+        'Affiche téléchargée. Ouvrez WhatsApp et ajoutez-la à votre statut.';
+    }
+  } catch (erreur) {
+    if (erreur.name !== 'AbortError') {
+      $('msg').textContent =
+        'Le partage a échoué. Enregistrez l’affiche puis partagez-la manuellement.';
+    }
+  }
+};
