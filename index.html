@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Joyeux Noël – Chorale Alliance de Vie</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<!-- LOGO : changez le nom dans src si besoin -->
+<img src="WhatsApp Image 2026-12-24 at 22.44.01.jpeg" alt="Logo de la chorale" id="logo">
+<h1>Créez votre affiche de Noël</h1>
+<img src="chorale.jpg" alt="Chorale Alliance de Vie" class="photo-chorale" onerror="this.remove()">
+<section>
+<label>Votre photo<input type="file" id="photo" accept="image/*"></label>
+<label>Votre nom<input id="nom" maxlength="30" placeholder="Votre nom"></label>
+<label>Votre voix ou rôle<input id="role" maxlength="30" placeholder="Soprano, Alto, Ténor…"></label>
+<label>Votre adage de Noël préféré<textarea id="adage" rows="3" maxlength="140">Gloire à Dieu au plus haut des cieux, et paix sur la terre.</textarea></label>
+<label>Couleur de l’affiche<input type="color" id="couleur" value="#1f7a44"></label>
+<label>Zoom de la photo<input type="range" id="zoom" min="1" max="2.5" step="0.05" value="1"></label>
+<label>Position horizontale<input type="range" id="px" min="0" max="1" step="0.01" value="0.5"></label>
+<label>Position verticale<input type="range" id="py" min="0" max="1" step="0.01" value="0.4"></label>
+</section>
+<section>
+<canvas id="c" width="1080" height="1080" role="img" aria-label="Aperçu de l’affiche"></canvas>
+<button id="voir">Créer mon affiche</button>
+<img id="out" alt="Votre affiche">
+<button id="share">Partager sur WhatsApp et autres</button>
+<button id="save">Enregistrer l’affiche</button>
+<button id="mod">Modifier</button>
+<p id="msg" role="status"></p>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
